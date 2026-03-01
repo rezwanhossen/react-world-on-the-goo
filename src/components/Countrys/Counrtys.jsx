@@ -7,13 +7,21 @@ const Counrtys = ({ countrysPromis }) => {
   const [visitedCountrys, setvisitedCountrys] = useState([]);
   const counteryDatas = countryPronise.countries;
   const handelVisitedCounters = (country) => {
-    console.log("visited country", country);
+    const newAddCountry = [...visitedCountrys, country];
+    setvisitedCountrys(newAddCountry);
   };
 
   return (
     <div>
       <h1>Countries {counteryDatas.length} </h1>
-      <p>visited countrys: </p>
+      <div>
+        <p>visited countrys: {visitedCountrys.length} </p>
+        <ul>
+          {visitedCountrys.map((co) => (
+            <li key={co.cca3.cca3}>{co.name.common}</li>
+          ))}
+        </ul>
+      </div>
       <div className="countrys">
         {counteryDatas.map((country) => (
           <Country
